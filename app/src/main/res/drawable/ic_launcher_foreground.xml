@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- большой осколок -->
+    <path android:fillColor="#C8102E"
+        android:pathData="M40,28 L60,36 L49,56 Z" />
+    <!-- средний осколок -->
+    <path android:fillColor="#9E0B24"
+        android:pathData="M60,36 L76,46 L63,64 L49,56 Z" />
+    <!-- нижний осколок -->
+    <path android:fillColor="#C8102E"
+        android:pathData="M49,56 L63,64 L55,82 Z" />
+    <!-- светлый отлом -->
+    <path android:fillColor="#EDEDED"
+        android:pathData="M63,64 L76,70 L67,84 L55,82 Z" />
+    <!-- тёмный левый -->
+    <path android:fillColor="#6E0819"
+        android:pathData="M32,50 L49,56 L41,72 Z" />
+</vector>

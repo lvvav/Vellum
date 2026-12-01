@@ -5,11 +5,12 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -25,29 +26,20 @@ jobs:
       - name: Build debug APK
         run: gradle :app:assembleDebug --no-daemon
 
+      - name: Copy APK under a stable name
+        run: cp app/build/outputs/apk/debug/app-debug.apk FightFiles.apk
+
       - uses: actions/upload-artifact@v4
         with:
-          name: Vellum-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: FightFiles-debug-apk
+          path: FightFiles.apk
 
-      - name: Publish APK for in-app update
-        run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Vellum.apk
-          echo "$GITHUB_SHA" > version.txt
-
-      - uses: softprops/action-gh-release@v2
+      - name: Publish to fixed release
+        uses: softprops/action-gh-release@v2
         with:
-          tag_name: vellum-latest
-          name: Vellum (последняя сборка)
-          files: |
-            Vellum.apk
-            version.txt
+          tag_name: fightfiles-latest
+          name: FightFiles (последняя сборка)
+          files: FightFiles.apk
           overwrite_files: true
-          prerelease: true
-
-      - name: Dump libbox API (diagnostics)
-        if: always()
-        run: |
-          AAR=$(find ~/.gradle -name "libbox*.aar" | head -1)
-          mkdir -p /tmp/lb && cd /tmp/lb && unzip -o -q "$AAR"
-          for c in NetworkInterfaceIterator NetworkInterface InterfaceUpdateListener StringIterator; do echo "===== $c"; javap -cp classes.jar "io.nekohasekai.libbox.$c" || true; done
+          prerelease: false
+          make_latest: true
